@@ -42,7 +42,7 @@ jobs:
         with:
           context: ./services/${{ matrix.service }}
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/gradia-${{ matrix.service }}:${{ github.sha }}
+          tags: ghcr.io/youssefabd0o/gradia-${{ matrix.service }}:${{ github.sha }}
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -55,7 +55,7 @@ jobs:
         working-directory: k8s/base
         run: |
           for s in auth results frontend; do
-            kustomize edit set image gradia-$s=ghcr.io/${{ github.repository_owner }}/gradia-$s:${{ github.sha }}
+            kustomize edit set image gradia-$s=ghcr.io/youssefabd0o/gradia-$s:${{ github.sha }}
           done
       - name: Commit and push
         run: |
